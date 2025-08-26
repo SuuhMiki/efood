@@ -1,14 +1,20 @@
-import React from 'react'
-import ReactDOM from 'react-dom/client'
+import * as React from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
 import AppRoutes from './routes/AppRoutes'
 import GlobalStyle from './styles/GlobalStyle'
 import { CartProvider } from './context/CartContext'
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const rootElement = document.getElementById('root')
+const root = createRoot(rootElement)
+
+root.render(
   <React.StrictMode>
-    <GlobalStyle />
-    <CartProvider>
-      <AppRoutes />
-    </CartProvider>
+    <BrowserRouter>
+      <GlobalStyle />
+      <CartProvider>
+        <AppRoutes />
+      </CartProvider>
+    </BrowserRouter>
   </React.StrictMode>
 )
